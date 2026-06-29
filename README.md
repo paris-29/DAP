@@ -4,16 +4,23 @@ DAP is a teen-first money app for India. The repository contains the landing pag
 
 ## Folders
 
-- `landing/` - copied Vite/React landing page project.
+- `landing/` - Vite/React landing page project, including its public assets, build output, and local install folder.
+- `application/` - React app frontend prototype for the teen money app. This is the app workspace; backend and BaaS wiring will be added later without splitting frontend/backend folders.
 - `Context/` - product notes, contract specs, roadmap, and UI prompts.
-- `assets/` - original DAP brand and visual assets.
-- `public/` and `src/` - current landing page source at the repo root.
 - `stitch_dap_teen_money_app_ui/` - generated mobile app UI screens and code exports.
 
 ## Landing Page
 
 ```bash
 cd landing
+npm install
+npm run dev
+```
+
+## Application
+
+```bash
+cd application
 npm install
 npm run dev
 ```

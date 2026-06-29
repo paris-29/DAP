@@ -8,5 +8,9 @@ landing/node_modules/
 landing/dist/
 landing/.vite/
 
+application/node_modules/
+application/dist/
+application/.vite/
+
 .DS_Store
 *.log
