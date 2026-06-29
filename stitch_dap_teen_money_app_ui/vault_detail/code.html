@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Vault Detail - DAP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#00046a",
+                        "surface-bright": "#393939",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#00e473",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-secondary-fixed-variant": "#6101bd",
+                        "on-primary-container": "#006831",
+                        "on-primary-fixed": "#00210b",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#3642df",
+                        "on-secondary-fixed": "#290056",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#eddcff",
+                        "outline-variant": "#3b4b3d",
+                        "on-secondary": "#440088",
+                        "on-tertiary-fixed-variant": "#1c29cd",
+                        "on-primary": "#003918",
+                        "tertiary-container": "#cacdff",
+                        "secondary": "#d7baff",
+                        "secondary-container": "#6101bd",
+                        "surface-container": "#20201f",
+                        "surface-container-highest": "#353535",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#62ff95",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9a4ff",
+                        "primary-fixed-dim": "#00e473",
+                        "on-surface-variant": "#bacbb9",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "primary": "#b3ffc0",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed-dim": "#bec2ff",
+                        "surface": "#131313",
+                        "inverse-primary": "#006d34",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#849584",
+                        "secondary-fixed-dim": "#d7baff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "tertiary": "#edebff",
+                        "tertiary-fixed": "#e0e0ff",
+                        "primary-container": "#00f07a",
+                        "on-tertiary": "#000aa6",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "bottom-nav-height": "80px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "section-gap": "32px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "title-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0A0A0A; color: #e5e2e1; }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 24px rgba(0, 240, 122, 0.25);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 8px rgba(0, 240, 122, 0.5);
+        }
+        
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col no-scrollbar">
+<!-- Ambient Void Glows -->
+<div class="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-container/10 blur-[120px] pointer-events-none -z-10"></div>
+<div class="fixed bottom-[10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary-container/10 blur-[100px] pointer-events-none -z-10"></div>
+<!-- TopAppBar Semantic Shell: Hidden on this sub-page intent to prioritize canvas, implementing a custom back-header -->
+<header class="w-full top-0 sticky z-40 bg-background/80 backdrop-blur-md px-container-margin py-stack-md flex justify-between items-center border-b border-white/5">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container hover:opacity-80 transition-opacity active:scale-95 text-on-surface">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<div class="font-title-md text-title-md text-on-surface">Vault Detail</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container hover:opacity-80 transition-opacity active:scale-95 text-on-surface">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span>
+</button>
+</header>
+<main class="flex-grow px-container-margin py-section-gap pb-[100px]">
+<!-- Vault Header & Ring -->
+<section class="flex flex-col items-center mb-section-gap">
+<div class="relative w-64 h-64 flex items-center justify-center mb-stack-md">
+<!-- SVG Progress Ring -->
+<svg class="absolute inset-0 w-full h-full drop-shadow-[0_0_12px_rgba(0,240,122,0.3)]" viewbox="0 0 100 100">
+<!-- Background Circle -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="#1c1b1b" stroke-width="6"></circle>
+<!-- Progress Circle (31%) - Circumference is 2*PI*45 ~= 282.7 -->
+<!-- 31% of 282.7 = 87.6, meaning dashoffset = 282.7 - 87.6 = 195.1 -->
+<circle class="progress-ring__circle" cx="50" cy="50" fill="none" r="45" stroke="#00f07a" stroke-dasharray="282.7" stroke-dashoffset="195.1" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="flex flex-col items-center z-10 text-center">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">smartphone</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">New Phone</h1>
+<div class="font-display-lg text-display-lg text-primary-container neon-text-glow">31%</div>
+</div>
+</div>
+<div class="glass-panel w-full rounded-xl p-stack-md flex justify-between items-center">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Saved</span>
+<span class="font-title-md text-title-md text-on-surface">Rs 2,450</span>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Goal</span>
+<span class="font-title-md text-title-md text-on-surface">Rs 8,000</span>
+</div>
+</div>
+</section>
+<!-- Lock Status -->
+<section class="glass-panel rounded-xl p-stack-md mb-section-gap flex items-center gap-stack-sm border-l-4 border-l-primary-container">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<div>
+<div class="font-body-md text-body-md text-on-surface">Locked until 12 Aug</div>
+<div class="font-label-sm text-label-sm text-primary-container">37 days left</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<section class="flex gap-stack-sm mb-section-gap">
+<button class="flex-1 bg-primary-container text-[#0A0A0A] rounded-xl py-4 flex flex-col items-center justify-center gap-1 neon-glow active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="font-label-sm text-label-sm">Add money</span>
+</button>
+<button class="flex-1 glass-panel text-on-surface rounded-xl py-4 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<span class="font-label-sm text-label-sm">Boost</span>
+</button>
+<button class="flex-1 glass-panel text-on-surface rounded-xl py-4 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">ios_share</span>
+<span class="font-label-sm text-label-sm">Share goal</span>
+</button>
+</section>
+<!-- Timeline / Activity -->
+<section class="mb-section-gap">
+<h2 class="font-title-md text-title-md text-on-surface mb-stack-md">Recent Activity</h2>
+<div class="glass-panel rounded-xl p-stack-md flex flex-col gap-stack-md">
+<!-- Activity Item -->
+<div class="flex items-start gap-stack-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-on-surface text-[18px]" style="font-variation-settings: 'FILL' 0;">arrow_downward</span>
+</div>
+<div class="flex-grow">
+<div class="font-body-md text-body-md text-on-surface">Rs 50 saved today</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Auto-save from allowance</div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant pt-1">Today</div>
+</div>
+<div class="h-px w-full bg-white/5 ml-10"></div>
+<!-- Activity Item -->
+<div class="flex items-start gap-stack-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div class="flex-grow">
+<div class="font-body-md text-body-md text-on-surface">2% boost earned</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Weekly streak reward</div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant pt-1">Yesterday</div>
+</div>
+<div class="h-px w-full bg-white/5 ml-10"></div>
+<!-- Activity Item -->
+<div class="flex items-start gap-stack-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center shrink-0 mt-1">
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">family_restroom</span>
+</div>
+<div class="flex-grow">
+<div class="font-body-md text-body-md text-on-surface">Parent matched Rs 100</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Good grade bonus</div>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant pt-1">3 days ago</div>
+</div>
+</div>
+</section>
+<!-- Rule Card -->
+<section>
+<h2 class="font-title-md text-title-md text-on-surface mb-stack-md">Vault Rules</h2>
+<div class="glass-panel rounded-xl p-stack-md flex flex-col gap-stack-sm">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" style="font-variation-settings: 'FILL' 0;">event_available</span>
+<span class="font-body-md text-body-md text-on-surface">Withdrawals unlock after 12 Aug</span>
+</div>
+<div class="flex items-start gap-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 0;">admin_panel_settings</span>
+<span class="font-body-md text-body-md text-on-surface">Parent can recover account, not withdraw funds</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar Semantic Shell: Suppressed on this detail/transactional page to prioritize canvas -->
+</body></html>

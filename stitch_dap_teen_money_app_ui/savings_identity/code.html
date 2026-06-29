@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - DAP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#00046a",
+                        "surface-bright": "#393939",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#00e473",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-secondary-fixed-variant": "#6101bd",
+                        "on-primary-container": "#006831",
+                        "on-primary-fixed": "#00210b",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#3642df",
+                        "on-secondary-fixed": "#290056",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#eddcff",
+                        "outline-variant": "#3b4b3d",
+                        "on-secondary": "#440088",
+                        "on-tertiary-fixed-variant": "#1c29cd",
+                        "on-primary": "#003918",
+                        "tertiary-container": "#cacdff",
+                        "secondary": "#d7baff",
+                        "secondary-container": "#6101bd",
+                        "surface-container": "#20201f",
+                        "surface-container-highest": "#353535",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#62ff95",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9a4ff",
+                        "primary-fixed-dim": "#00e473",
+                        "on-surface-variant": "#bacbb9",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "primary": "#b3ffc0",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed-dim": "#bec2ff",
+                        "surface": "#131313",
+                        "inverse-primary": "#006d34",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#849584",
+                        "secondary-fixed-dim": "#d7baff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "tertiary": "#edebff",
+                        "tertiary-fixed": "#e0e0ff",
+                        "primary-container": "#00f07a",
+                        "on-tertiary": "#000aa6",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "bottom-nav-height": "80px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "section-gap": "32px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "title-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .neon-glow {
+            box-shadow: 0 0 24px rgba(0, 240, 122, 0.2);
+        }
+        .neon-glow-strong {
+            box-shadow: 0 0 32px rgba(0, 240, 122, 0.4);
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .bg-void {
+            background-color: #0A0A0A;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-void text-on-surface font-body-md min-h-screen pb-[100px] selection:bg-primary-container selection:text-background">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-40 bg-background flex justify-between items-center px-container-margin py-stack-md border-b border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container p-0.5 relative neon-glow">
+<img alt="User Avatar" class="w-full h-full object-cover rounded-full" data-alt="A highly detailed portrait of an energetic young Indian male with styled hair, set against a dark glassmorphic background with subtle neon green glows, conveying a modern and confident financial persona in a futuristic minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH_YpUH05QTjpTVJ_1X4140h-zmPjSxw1sCWrb6jYyrOKxMJ1RZHX5WThioKsdOA7yZwcU4Qh1gWKwYG2P5_DFfn8EO4xc-vrKbs92JzX5pBRuVBDw9NG16C5O9ES9FdNBI7vUDOPKGh7tyWcGze7JFk3cveiofOcJkIwwgPPAA9-t9-xblu9E9sdfvgutbMl6URg1CE7lSntx7vy1R2KTLDjzjextLep1ryHyTD3PzlmbdKEJthCuuaIVXuHWNJzhuEachHgMr-Y"/>
+</div>
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary-container tracking-tighter leading-none">DAP</h1>
+</div>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high/50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<main class="px-container-margin mt-6 space-y-section-gap">
+<!-- Profile Identity Hero -->
+<section class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden border-4 border-surface-container-highest mb-4 relative shadow-[0_0_40px_rgba(0,240,122,0.15)]">
+<img alt="Aarav Avatar" class="w-full h-full object-cover" data-alt="A highly detailed portrait of an energetic young Indian male with styled hair, set against a dark glassmorphic background with subtle neon green glows, conveying a modern and confident financial persona in a futuristic minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJZpzLe-qjnVlOv6fsereW95eHWO1tnciRt_kusvZHtWh9nuAtCiWKjlj70rLIHITEEpWS9FAkWKDHMqCjwmTDZ9QFNpZy4JzOYSNRx68M4173UMqUZm-XBzcYE-DpIGZ3a0ALFNAKyqO25273fELSuuoRmGxqSs36wWatqDhdaNCU2OR2BupIRelCVwnLKc4hzFytMr3WxTqIwm3bAzCZqSkJQx-iif_jiPCnRbC-kibHiAyw6k_-N3lgmF-Vj46BrVs9gWnjFvc"/>
+<div class="absolute inset-0 border-2 border-primary-container/30 rounded-full"></div>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-1">Aarav</h2>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full border border-primary/20">@aarav.dap</p>
+</section>
+<!-- DAP Score Card -->
+<section class="glass-card rounded-2xl p-6 relative overflow-hidden">
+<!-- Background Glow -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">DAP Score</h3>
+<div class="font-display-lg text-display-lg text-primary-container">72</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-primary-container text-2xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+</div>
+<div class="relative z-10 flex items-center justify-between bg-surface-container-low p-3 rounded-xl border border-white/5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">trending_up</span>
+<span class="font-body-md text-body-md text-on-surface">Building discipline</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:text-primary-container transition-colors">Details</button>
+</div>
+</section>
+<!-- Stats Grid (Bento) -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Total Saved -->
+<div class="col-span-2 glass-card rounded-2xl p-5 border-l-4 border-l-primary-container">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Saved</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">account_balance_wallet</span>
+</div>
+<div class="font-title-md text-title-md text-on-surface">Rs 7,200</div>
+</div>
+<!-- Challenges -->
+<div class="glass-card rounded-2xl p-5 flex flex-col justify-between aspect-square">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary-container bg-secondary/10 p-2 rounded-lg">workspace_premium</span>
+<span class="font-body-md text-body-md text-secondary">14</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-auto">Challenges</span>
+</div>
+<!-- Vaults & Streak -->
+<div class="grid grid-rows-2 gap-4">
+<div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Vaults</span>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-surface">4</span>
+<span class="material-symbols-outlined text-primary-container text-sm">lock</span>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-4 flex items-center justify-between border border-primary/20 bg-primary/5">
+<span class="font-label-sm text-label-sm text-primary uppercase">Streak</span>
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-primary-container">18w</span>
+<span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Parent Link -->
+<section class="glass-card rounded-2xl p-5 border border-secondary/30 bg-gradient-to-r from-surface-container/80 to-secondary/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center border border-secondary/50">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-on-surface mb-0.5">Parent linked</h4>
+<p class="font-label-sm text-label-sm text-secondary">Recovery enabled</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</section>
+<!-- Settings List -->
+<section class="space-y-2">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-4 px-2">Settings</h3>
+<div class="glass-card rounded-xl overflow-hidden divide-y divide-white/5">
+<button class="w-full flex items-center justify-between p-4 hover:bg-white/5 active:bg-white/10 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">account_balance_wallet</span>
+<span class="font-body-md text-body-md text-on-surface">Wallet Preferences</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-white/5 active:bg-white/10 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">family_restroom</span>
+<span class="font-body-md text-body-md text-on-surface">Parent Access</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-white/5 active:bg-white/10 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">security</span>
+<span class="font-body-md text-body-md text-on-surface">Privacy &amp; Security</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-white/5 active:bg-white/10 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+<span class="font-body-md text-body-md text-on-surface">Help &amp; Support</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+</button>
+</div>
+<div class="pt-6 pb-4 flex justify-center">
+<button class="font-label-sm text-label-sm text-error/80 hover:text-error transition-colors px-4 py-2 rounded-full border border-error/20 bg-error/5">Sign Out</button>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] backdrop-blur-xl bg-surface-container/80 dark:bg-surface-container/80 shadow-[0_-8px_24px_rgba(0,240,122,0.15)] flex justify-around items-center px-4 pb-safe border-t-0 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Vaults</span>
+</a>
+<!-- Center Action Button Style for Pay -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center mb-1 border border-white/10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+</div>
+<span class="font-label-sm text-label-sm">Pay</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">workspace_premium</span>
+<span class="font-label-sm text-label-sm">Challenges</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary-container drop-shadow-[0_0_8px_rgba(0,240,122,0.6)] after:content-[''] after:w-1 after:h-1 after:bg-primary-container after:rounded-full after:mt-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Web Side Nav Placeholder (Hidden on Mobile) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-64 bg-surface-container/80 backdrop-blur-xl border-r border-white/5 flex-col py-8 px-4 z-40">
+<div class="mb-12 px-4">
+<h1 class="font-display-lg text-display-lg font-bold text-primary-container tracking-tighter">DAP</h1>
+</div>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-md text-body-md">Home</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-md text-body-md">Vaults</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Pay</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span class="font-body-md text-body-md">Challenges</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary-container/10 text-primary-container border border-primary-container/20 shadow-[0_0_15px_rgba(0,240,122,0.1)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-body-md text-body-md font-bold">Profile</span>
+</a>
+</nav>
+</aside>
+</body></html>

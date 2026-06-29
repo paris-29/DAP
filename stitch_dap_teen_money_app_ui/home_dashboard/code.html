@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DAP - Home Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#00046a",
+                        "surface-bright": "#393939",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#00e473",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-secondary-fixed-variant": "#6101bd",
+                        "on-primary-container": "#006831",
+                        "on-primary-fixed": "#00210b",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#3642df",
+                        "on-secondary-fixed": "#290056",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#eddcff",
+                        "outline-variant": "#3b4b3d",
+                        "on-secondary": "#440088",
+                        "on-tertiary-fixed-variant": "#1c29cd",
+                        "on-primary": "#003918",
+                        "tertiary-container": "#cacdff",
+                        "secondary": "#d7baff",
+                        "secondary-container": "#6101bd",
+                        "surface-container": "#20201f",
+                        "surface-container-highest": "#353535",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#62ff95",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9a4ff",
+                        "primary-fixed-dim": "#00e473",
+                        "on-surface-variant": "#bacbb9",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "primary": "#b3ffc0",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed-dim": "#bec2ff",
+                        "surface": "#131313",
+                        "inverse-primary": "#006d34",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#849584",
+                        "secondary-fixed-dim": "#d7baff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "tertiary": "#edebff",
+                        "tertiary-fixed": "#e0e0ff",
+                        "primary-container": "#00f07a",
+                        "on-tertiary": "#000aa6",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "bottom-nav-height": "80px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "section-gap": "32px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "title-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0A0A0A; }
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 24px rgba(0, 240, 122, 0.25);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 12px rgba(0, 240, 122, 0.4);
+        }
+        .progress-ring {
+            stroke-dasharray: 100 100;
+            stroke-dashoffset: 69; /* 31% progress */
+            transition: stroke-dashoffset 1s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-md min-h-screen pb-bottom-nav-height bg-[#0A0A0A] overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-background flex justify-between items-center px-container-margin py-stack-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/30 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D avatar of a young Gen-Z Indian boy, neon cyberpunk style lighting, futuristic aesthetic, deep black background with green rim light, high quality render" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_e53CwJ_ITOrPa1xMtX8Sr-J08S5ZVJLp1fPD4nHTrnmXrb3cb2UZRxLXV9LL-yxwOEWLVUDGNKy5PQK5uNPDJgRKLDQKtcVOaLFk5sbI0rw018O8GoCk1xtnWn9X9udPi4v6e0Kq_BG79WocfZDino6tQ3_Wn3ejYaIY6CRqFQ3XR0uZmrH0eChGLxCftLFjItREuwwgBUpXiETeGox4m87x8S2hKQydG6OHcpGUg3dnFSHcITzHqdptOVAGgf3CIivNX5W_CCk"/>
+</div>
+<div>
+<h1 class="font-title-md text-title-md text-on-background">Hey Aarav</h1>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform bg-surface-container-low border border-white/5 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary-container rounded-full neon-glow"></span>
+</button>
+</header>
+<main class="px-container-margin pt-4 pb-section-gap flex flex-col gap-6 max-w-[600px] mx-auto">
+<!-- Total Balance Section -->
+<section class="flex flex-col items-center justify-center py-6">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-widest">Total Balance</p>
+<h2 class="font-display-lg text-display-lg text-primary-container neon-text-glow mb-3">Rs 1,240</h2>
+<div class="flex gap-4 items-center font-label-sm text-label-sm bg-surface-container-high/50 rounded-full px-4 py-1.5 border border-white/5">
+<span class="text-on-surface">Available <span class="text-primary ml-1">Rs 640</span></span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                    Locked <span class="text-on-surface ml-1">Rs 600</span>
+</span>
+</div>
+</section>
+<!-- Main Card: Goal Progress -->
+<section class="glass-panel rounded-xl p-5 relative overflow-hidden group">
+<!-- Decorative Glow Background -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-container/20 rounded-full blur-3xl group-hover:bg-primary-container/30 transition-all duration-500"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div>
+<h3 class="font-title-md text-title-md text-on-background mb-1">New Phone</h3>
+<p class="font-label-sm text-label-sm text-primary-container/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+                        Locked until 12 Aug
+                    </p>
+</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-full flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-primary-container">smartphone</span>
+</div>
+</div>
+<div class="flex items-center gap-5 mt-6 relative z-10">
+<!-- Progress Ring -->
+<div class="relative w-16 h-16 flex-shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary-container progress-ring" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-on-background font-bold">31%</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between font-label-sm text-label-sm mb-1.5">
+<span class="text-on-surface-variant">Current</span>
+<span class="text-on-background">Target</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md">
+<span class="text-primary-container font-semibold">Rs 2,450</span>
+<span class="text-on-surface-variant">Rs 8,000</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Action Row -->
+<section class="grid grid-cols-4 gap-3">
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform">
+<div class="w-14 h-14 rounded-full bg-primary-container/10 border border-primary-container/30 flex items-center justify-center group-hover:bg-primary-container/20 transition-colors relative">
+<div class="absolute inset-0 rounded-full bg-primary-container/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary-container relative z-10">add</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-background transition-colors">Add Money</span>
+</button>
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
+<span class="material-symbols-outlined text-on-background">savings</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-background transition-colors">Save</span>
+</button>
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
+<span class="material-symbols-outlined text-on-background">call_split</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-background transition-colors">Split</span>
+</button>
+<button class="flex flex-col items-center gap-2 group active:scale-95 transition-transform">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
+<span class="material-symbols-outlined text-on-background">send</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-background transition-colors">Pay</span>
+</button>
+</section>
+<!-- Today Panel -->
+<section class="glass-panel rounded-xl p-4 border-l-4 border-l-secondary-container relative overflow-hidden flex items-center gap-4">
+<div class="absolute inset-0 bg-gradient-to-r from-secondary-container/10 to-transparent pointer-events-none"></div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center flex-shrink-0 text-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="flex-grow z-10">
+<p class="font-body-md text-body-md text-on-background">Complete 1 challenge to unlock a <span class="text-primary-container font-semibold">2% boost</span></p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant z-10">chevron_right</span>
+</section>
+<!-- Recent Activity List -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-title-md text-title-md text-on-background">Recent</h3>
+<button class="font-label-sm text-label-sm text-primary-container hover:opacity-80 transition-opacity uppercase tracking-wider">See All</button>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">savings</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background">Saved to New Phone</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Today, 2:40 PM</p>
+</div>
+</div>
+<span class="font-body-lg text-body-lg text-primary-container">-Rs 50</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-white/5">
+<div class="w-full h-full rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Profile avatar of a young Indian male friend named Rohan, futuristic lighting, dark background, high resolution portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAKjrX4zOAObpUqese3GGCm994xqhGrrN5wWz4-cwFqihRc_6FDJPwkk9NXjQPJ87f6tirdY5oH-1upaxhOw5oonRItPULOcPYJET8PqF_Gdu9yqE4FfhiIIl2wOz00GwfCXLXsjuUDKUGQT1b6LNWXwLBj8unuVCuT2aXKFSocQHLuc4cZnd7GgzYxX4KeuPFfJ2svmrnuDHCo-vKLa3FWn9DtJ6VGbVnH3fBJlBrXjm_Z5HCnCVnMCg_niYbMymik6QLK78QCwg"/>
+</div>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background">Split snacks with Rohan</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Yesterday</p>
+</div>
+</div>
+<span class="font-body-lg text-body-lg text-primary-container">-Rs 120</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 border border-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">south_west</span>
+</div>
+<div>
+<p class="font-body-md text-body-md text-on-background">Parent added allowance</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">10 Aug</p>
+</div>
+</div>
+<span class="font-body-lg text-body-lg text-primary-container">+Rs 300</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] backdrop-blur-xl bg-surface-container/80 border-t border-white/10 shadow-[0_-8px_24px_rgba(0,240,122,0.15)] flex justify-around items-center px-4 pb-safe md:hidden">
+<button class="flex flex-col items-center justify-center text-primary-container drop-shadow-[0_0_8px_rgba(0,240,122,0.6)] after:content-[''] after:w-1 after:h-1 after:bg-primary-container after:rounded-full after:mt-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-1">Vaults</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-sm text-label-sm mt-1">Pay</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span class="font-label-sm text-label-sm mt-1">Challenges</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+<script>
+        // Trigger progress ring animation on load
+        document.addEventListener("DOMContentLoaded", () => {
+            const ring = document.querySelector('.progress-ring');
+            if(ring) {
+                // Force reflow
+                void ring.offsetWidth;
+                ring.style.strokeDashoffset = '69'; // 31% progress (100 - 31)
+            }
+        });
+    </script>
+</body></html>

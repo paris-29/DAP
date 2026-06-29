@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>DAP - Splash Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed": "#00046a",
+                      "surface-bright": "#393939",
+                      "error-container": "#93000a",
+                      "on-error-container": "#ffdad6",
+                      "surface-tint": "#00e473",
+                      "on-primary-fixed-variant": "#005226",
+                      "on-secondary-fixed-variant": "#6101bd",
+                      "on-primary-container": "#006831",
+                      "on-primary-fixed": "#00210b",
+                      "error": "#ffb4ab",
+                      "on-tertiary-container": "#3642df",
+                      "on-secondary-fixed": "#290056",
+                      "inverse-surface": "#e5e2e1",
+                      "secondary-fixed": "#eddcff",
+                      "outline-variant": "#3b4b3d",
+                      "on-secondary": "#440088",
+                      "on-tertiary-fixed-variant": "#1c29cd",
+                      "on-primary": "#003918",
+                      "tertiary-container": "#cacdff",
+                      "secondary": "#d7baff",
+                      "secondary-container": "#6101bd",
+                      "surface-container": "#20201f",
+                      "surface-container-highest": "#353535",
+                      "surface-dim": "#131313",
+                      "primary-fixed": "#62ff95",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-container": "#c9a4ff",
+                      "primary-fixed-dim": "#00e473",
+                      "on-surface-variant": "#bacbb9",
+                      "background": "#131313",
+                      "on-background": "#e5e2e1",
+                      "primary": "#b3ffc0",
+                      "surface-container-low": "#1c1b1b",
+                      "tertiary-fixed-dim": "#bec2ff",
+                      "surface": "#131313",
+                      "inverse-primary": "#006d34",
+                      "surface-container-high": "#2a2a2a",
+                      "inverse-on-surface": "#313030",
+                      "outline": "#849584",
+                      "secondary-fixed-dim": "#d7baff",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-variant": "#353535",
+                      "tertiary": "#edebff",
+                      "tertiary-fixed": "#e0e0ff",
+                      "primary-container": "#00f07a",
+                      "on-tertiary": "#000aa6",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "bottom-nav-height": "80px",
+                      "stack-md": "16px",
+                      "stack-sm": "8px",
+                      "section-gap": "32px",
+                      "container-margin": "20px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Sora"],
+                      "headline-lg": ["Sora"],
+                      "body-lg": ["Sora"],
+                      "label-sm": ["Sora"],
+                      "body-md": ["Sora"],
+                      "title-md": ["Sora"],
+                      "headline-lg-mobile": ["Sora"]
+              },
+              "fontSize": {
+                      "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+        .glow-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: pulseGlow 8s infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .glow-green { background-color: theme('colors.primary-container'); width: 300px; height: 300px; top: -100px; left: -100px; }
+        .glow-purple { background-color: theme('colors.secondary-container'); width: 400px; height: 400px; bottom: -150px; right: -100px; animation-delay: -4s; }
+        .glow-blue { background-color: theme('colors.on-tertiary-container'); width: 250px; height: 250px; top: 40%; left: 50%; transform: translate(-50%, -50%); opacity: 0.15; }
+        
+        .fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0A0A0A] text-on-background min-h-screen flex flex-col relative overflow-hidden font-sans">
+<!-- Ambient Glows -->
+<div class="glow-sphere glow-green"></div>
+<div class="glow-sphere glow-purple"></div>
+<div class="glow-sphere glow-blue"></div>
+<!-- Background Hollow Mark -->
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-5 pointer-events-none mix-blend-screen scale-150 transform">
+<img class="object-cover w-full h-full object-center opacity-30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXgwCCIJppUQlhJPE-c3tLxRmzEDrUNOQJwgtH6EY1zBAMFiaJWZ_HXtYzU0n3Wu9EGv0PvVMY95XZtDgqrvgRJ8Puwv-DV_fbD8cEoxAweQv2KDsSUNDqjWFfl0tZAsmGyBDuptREMw8mmDBgpvt8N8_mKjuBf7N2fO6o8TF8QxNVFnwie_bFfcMuSj826UViXEIOhpMtUve3VVjMBZZxz_o0Y71K473Dc52AeeiMCNlhG9SXVoU-6Q5OSm5iWQy7xItdwczHmF0"/>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center relative z-10 px-container-margin w-full max-w-md mx-auto min-h-screen">
+<!-- Logo Container -->
+<div class="w-full max-w-[280px] mb-section-gap fade-in-up flex items-center justify-center relative drop-shadow-[0_0_40px_rgba(0,240,122,0.15)]">
+<img class="w-full h-auto drop-shadow-2xl object-contain z-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7oL3nO46MecIpEAPQSt6wBshTSdvfRoXTaEfBfztzrpYyMNhvY0c8kaXeCVxGgciJ6z84ezmJHxaC1joe8dm_Nem0CsEtke69jt6oWm3f5BOk20xpaziRy8cXMPdTjMHEiJZiazrSYicbaatKQYmbuTcy9FqvD1d_qPer-GZjtfQHtCXmjAaeV8Wp2NsNxtuPx9443SXUfARoxptgZw7JAVyzZRDY0KV-bwTSV8mKxq7l230S8l8l0fWN2rnYmSuq6NW5PCrll1s"/>
+</div>
+<!-- Tagline -->
+<div class="absolute bottom-16 left-0 right-0 text-center fade-in-up" style="animation-delay: 0.4s;">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest opacity-80 font-medium">
+                Together. Anytime. Purpose.
+            </p>
+</div>
+</main>
+<script>
+        // Simple entry interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const logo = document.querySelector('img[src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7oL3nO46MecIpEAPQSt6wBshTSdvfRoXTaEfBfztzrpYyMNhvY0c8kaXeCVxGgciJ6z84ezmJHxaC1joe8dm_Nem0CsEtke69jt6oWm3f5BOk20xpaziRy8cXMPdTjMHEiJZiazrSYicbaatKQYmbuTcy9FqvD1d_qPer-GZjtfQHtCXmjAaeV8Wp2NsNxtuPx9443SXUfARoxptgZw7JAVyzZRDY0KV-bwTSV8mKxq7l230S8l8l0fWN2rnYmSuq6NW5PCrll1s"]');
+            
+            logo.addEventListener('click', () => {
+                logo.style.transform = 'scale(0.95)';
+                logo.style.transition = 'transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                
+                setTimeout(() => {
+                    logo.style.transform = 'scale(1)';
+                    // Simulate navigation or next step
+                    // window.location.href = '#next';
+                }, 200);
+            });
+        });
+    </script>
+</body></html>

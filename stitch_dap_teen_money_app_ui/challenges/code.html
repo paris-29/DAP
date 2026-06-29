@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DAP - Challenges</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#00046a",
+                        "surface-bright": "#393939",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#00e473",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-secondary-fixed-variant": "#6101bd",
+                        "on-primary-container": "#006831",
+                        "on-primary-fixed": "#00210b",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#3642df",
+                        "on-secondary-fixed": "#290056",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#eddcff",
+                        "outline-variant": "#3b4b3d",
+                        "on-secondary": "#440088",
+                        "on-tertiary-fixed-variant": "#1c29cd",
+                        "on-primary": "#003918",
+                        "tertiary-container": "#cacdff",
+                        "secondary": "#d7baff",
+                        "secondary-container": "#6101bd",
+                        "surface-container": "#20201f",
+                        "surface-container-highest": "#353535",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#62ff95",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9a4ff",
+                        "primary-fixed-dim": "#00e473",
+                        "on-surface-variant": "#bacbb9",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "primary": "#b3ffc0",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed-dim": "#bec2ff",
+                        "surface": "#131313",
+                        "inverse-primary": "#006d34",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#849584",
+                        "secondary-fixed-dim": "#d7baff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "tertiary": "#edebff",
+                        "tertiary-fixed": "#e0e0ff",
+                        "primary-container": "#00f07a",
+                        "on-tertiary": "#000aa6",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "bottom-nav-height": "80px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "section-gap": "32px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "title-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Ambient Neon Glow for specific high-priority elements */
+        .neon-glow-primary {
+            box-shadow: 0 0 32px rgba(0, 240, 122, 0.25);
+        }
+        /* Void Background Base */
+        body {
+            background-color: #0A0A0A; /* Overriding config background slightly for deeper void effect as per style guide */
+        }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-md antialiased min-h-screen relative pb-bottom-nav-height">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background flex justify-between items-center px-container-margin py-stack-md z-40">
+<div class="flex items-center gap-stack-sm hover:opacity-80 transition-opacity cursor-pointer">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant active:scale-95 transition-transform">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A futuristic, highly detailed 3D avatar of a stylish young Indian person with neon accents, cyberpunk aesthetic, dark background, energetic lighting, highly rendered." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFKaI9enJh2RYYXUZN9IsElTbBZkVAfuQx2XAc1WDJhgDitef52hJz6iDWYCCfQ-jyfkH5tkK1Pw37F2esk-mKAgKLFPNhGPAwUdO0HCtQFKauhfEierwym8oAT5AmL4UKtwUedSPNzsdszlnGPA9qqxzzjnekxZSpFkanZLoaioNTWfyhlUXdDsFdEmJrUr9WaF4Osd9GgM7cwRcSxFfOznk1uCUzDk1NecjFZbmdGfZBSBI2grRCAdXFPAOWS6sZeGVrYK7FXfY"/>
+</div>
+</div>
+<div class="font-display-lg text-display-lg font-bold text-primary-container tracking-tighter cursor-default">
+            DAP
+        </div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-container-margin pt-stack-md pb-section-gap flex flex-col gap-section-gap">
+<!-- Header Text -->
+<section>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-sm">Daily Quests</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Complete challenges to boost your yields.</p>
+</section>
+<!-- Streak Card (High Priority / Glowing) -->
+<section class="relative">
+<!-- Ambient Glow Background -->
+<div class="absolute inset-0 bg-primary-container blur-[48px] opacity-20 rounded-2xl"></div>
+<div class="relative bg-surface-container/60 backdrop-blur-xl border border-primary-container/30 rounded-2xl p-6 flex items-center gap-4 overflow-hidden">
+<!-- Decorative background elements -->
+<div class="absolute -right-8 -top-8 text-primary-container opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center border border-primary-container/50 shadow-[0_0_16px_rgba(0,240,122,0.4)] shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[32px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="flex flex-col z-10">
+<h2 class="font-title-md text-title-md text-primary-container drop-shadow-md">5 Day Streak!</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Complete one today to keep it alive.</p>
+</div>
+</div>
+</section>
+<!-- Challenge Cards List -->
+<section class="flex flex-col gap-stack-md">
+<!-- Walk Challenge -->
+<div class="bg-surface-container-low/80 backdrop-blur-md border border-white/10 rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden group hover:border-primary-container/40 transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">directions_walk</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">Walk 5,000 steps</h3>
+<div class="inline-flex items-center gap-1 mt-1 bg-surface-container-high px-2 py-0.5 rounded text-primary-container">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm">+2% APY Boost</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<div class="w-1/2 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[40%] rounded-full shadow-[0_0_8px_rgba(0,240,122,0.8)]"></div>
+</div>
+<button class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-6 py-2.5 rounded-full font-bold active:scale-95 transition-transform shadow-[0_0_12px_rgba(0,240,122,0.3)] hover:shadow-[0_0_20px_rgba(0,240,122,0.5)]">
+                        Start
+                    </button>
+</div>
+</div>
+<!-- Study Challenge -->
+<div class="bg-surface-container-low/80 backdrop-blur-md border border-white/10 rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden group hover:border-primary-container/40 transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">Study 45 minutes</h3>
+<div class="inline-flex items-center gap-1 mt-1 bg-surface-container-high px-2 py-0.5 rounded text-primary-container">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm">+2% APY Boost</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<div class="w-1/2 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[10%] rounded-full shadow-[0_0_8px_rgba(0,240,122,0.8)]"></div>
+</div>
+<button class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-6 py-2.5 rounded-full font-bold active:scale-95 transition-transform shadow-[0_0_12px_rgba(0,240,122,0.3)] hover:shadow-[0_0_20px_rgba(0,240,122,0.5)]">
+                        Start
+                    </button>
+</div>
+</div>
+<!-- Check In Challenge -->
+<div class="bg-surface-container-low/80 backdrop-blur-md border border-white/10 rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden group hover:border-primary-container/40 transition-colors">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">pin_drop</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg text-on-surface">Check in near school</h3>
+<div class="inline-flex items-center gap-1 mt-1 bg-surface-container-high px-2 py-0.5 rounded text-primary-container">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-sm text-label-sm">+1% APY Boost</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Distance: 2.1km
+                    </div>
+<button class="bg-transparent border-[1.5px] border-primary-container text-primary-container font-label-sm text-label-sm px-6 py-2 rounded-full font-bold active:scale-95 transition-transform hover:bg-primary-container/10">
+                        Map
+                    </button>
+</div>
+</div>
+</section>
+<!-- Trust Note -->
+<div class="flex items-center justify-center gap-2 mt-4 opacity-70">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">verified_user</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center uppercase tracking-widest">Proof is checked before boosts are added</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] backdrop-blur-xl border-t border-white/10 shadow-[0_-8px_24px_rgba(0,240,122,0.15)] bg-surface-container/80 flex justify-around items-center px-4 pb-safe md:hidden">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Vaults -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Vaults</span>
+</a>
+<!-- Pay -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">payments</span>
+<span class="font-label-sm text-label-sm">Pay</span>
+</a>
+<!-- Challenges (Active) -->
+<a class="flex flex-col items-center justify-center text-primary-container drop-shadow-[0_0_8px_rgba(0,240,122,0.6)] after:content-[''] after:w-1 after:h-1 after:bg-primary-container after:rounded-full after:mt-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-sm text-label-sm">Challenges</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

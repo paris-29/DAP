@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DAP - Pay &amp; Split</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#00046a",
+                        "surface-bright": "#393939",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#00e473",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-secondary-fixed-variant": "#6101bd",
+                        "on-primary-container": "#006831",
+                        "on-primary-fixed": "#00210b",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#3642df",
+                        "on-secondary-fixed": "#290056",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#eddcff",
+                        "outline-variant": "#3b4b3d",
+                        "on-secondary": "#440088",
+                        "on-tertiary-fixed-variant": "#1c29cd",
+                        "on-primary": "#003918",
+                        "tertiary-container": "#cacdff",
+                        "secondary": "#d7baff",
+                        "secondary-container": "#6101bd",
+                        "surface-container": "#20201f",
+                        "surface-container-highest": "#353535",
+                        "surface-dim": "#131313",
+                        "primary-fixed": "#62ff95",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-container": "#c9a4ff",
+                        "primary-fixed-dim": "#00e473",
+                        "on-surface-variant": "#bacbb9",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "primary": "#b3ffc0",
+                        "surface-container-low": "#1c1b1b",
+                        "tertiary-fixed-dim": "#bec2ff",
+                        "surface": "#131313",
+                        "inverse-primary": "#006d34",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "outline": "#849584",
+                        "secondary-fixed-dim": "#d7baff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-variant": "#353535",
+                        "tertiary": "#edebff",
+                        "tertiary-fixed": "#e0e0ff",
+                        "primary-container": "#00f07a",
+                        "on-tertiary": "#000aa6",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "12px",
+                        "bottom-nav-height": "80px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "section-gap": "32px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-lg": ["Sora"],
+                        "label-sm": ["Sora"],
+                        "body-md": ["Sora"],
+                        "title-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Sora', sans-serif; background-color: #0A0A0A; color: #e5e2e1; }
+        .glass-panel { background: rgba(26, 26, 26, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-glow-primary { box-shadow: 0 0 24px rgba(0, 240, 122, 0.2); }
+        .neon-glow-secondary { box-shadow: 0 0 24px rgba(88, 101, 255, 0.2); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Subtle DAP watermark */
+        .bg-dap-watermark {
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="%23ffffff" stroke-width="2" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background dark:bg-background text-on-surface antialiased pb-bottom-nav-height min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-background">
+<!-- Global Background Elements -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<!-- Abstract DAP Logo Texture (Simulated) -->
+<div class="absolute top-[-10%] right-[-20%] w-[120%] h-[120%] opacity-5 rotate-12 scale-150">
+<img alt="" class="w-full h-full object-contain" data-alt="A massive, abstract, geometric sans-serif 'D' shape spanning the background. The shape is hollow with thick, bold outlines rendered in pristine white. It sits against a pitch-black void (#0A0A0A). The aesthetic is futuristic minimalism and digital native, providing a subtle, textured depth to a dark glassmorphic UI. The lighting is completely flat, acting purely as a graphical backdrop element without distracting shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBueCXzHBeS2I9L4Kg6UHKvf-jnzK1f8V4HPQpq2meLjy1Y7Dd5tJh4yIHuuc6M-YCPOUjMAi1B3cqTX0T_thbBFdMy9GpfUL7FnZPDMZ8dxdtHZ87xfh4wez4TjYa5vR3eSuePmGlwwee33LfiESTm-uOO93YcN7EhoBp8TnsOjWiznk3-GnisPuw_tzXWgSjJ2b7j8oARyFsKFmgCi5wCWMeti4er_n-kg8ABWbxApAt9tgmJr6OvJ1GLfd88XDl77fcs1AfizvU"/>
+</div>
+<!-- Ambient Neon Glow Top Left -->
+<div class="absolute top-0 left-0 w-96 h-96 bg-primary-container/10 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2"></div>
+<!-- Ambient Neon Glow Center Right -->
+<div class="absolute top-1/2 right-0 w-80 h-80 bg-secondary-container/10 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2"></div>
+</div>
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background dark:bg-background z-40 transition-transform duration-300" id="top-nav">
+<div class="flex justify-between items-center px-container-margin py-stack-md">
+<!-- Leading Avatar -->
+<button class="active:scale-95 transition-transform group relative">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-variant group-hover:border-primary-container transition-colors relative z-10">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A striking portrait of a stylish young Gen-Z Indian adult. They are lit by a soft neon green rim light against a deep black background. Their expression is confident and energetic. They wear contemporary streetwear. The image is framed as a tight circular avatar. The aesthetic is dark glassmorphism and premium digital native." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCabHrO2FlVa6GGIEWVrCR_Q22DUQ0rIyw9xzxUf3eW2a_QaYC3ccSoM3R7HiaxUebbX5LTKENziCaqcIX2Qsn3vdIAqRWH-5iWbwYbHOWmMJjLKqjrcl-6NQs_TM5fGIaRus-B2efqAF-dVgCzolfnYtr3DdqwE_TadGB7eZz-28fduJ2WPlt9lHf4m0vXxaQB9OB8AfAZbxQ5Lwb4v4bW34vWCDQj_CWE_m1fWJuImjTFD8n9C49ux6MQS7j885RTrlhZgJ7c1SU"/>
+</div>
+<div class="absolute inset-0 rounded-full bg-primary-container/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</button>
+<!-- Headline -->
+<div class="flex-1 text-center">
+<h1 class="font-display-lg text-display-lg font-bold text-primary-container tracking-tighter hover:opacity-80 transition-opacity cursor-pointer">DAP</h1>
+</div>
+<!-- Trailing Icon -->
+<button class="active:scale-95 transition-transform text-primary dark:text-primary-fixed hover:opacity-80 relative group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<!-- Notification Dot -->
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-error rounded-full border-2 border-background"></span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="px-container-margin py-stack-md flex flex-col gap-section-gap relative z-10">
+<!-- Header Section -->
+<section class="flex flex-col gap-stack-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Pay &amp; Split</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Move money at the speed of light.</p>
+</section>
+<!-- Large Actions (Bento Grid Style) -->
+<section class="grid grid-cols-2 gap-stack-md">
+<!-- Send Money Card -->
+<button class="glass-panel rounded-2xl p-4 flex flex-col items-center justify-center gap-stack-sm aspect-square active:scale-95 transition-all duration-200 hover:bg-surface-container-high group relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+<div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-background transition-colors neon-glow-primary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">send_money</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface group-hover:text-primary-container transition-colors">Send</span>
+</button>
+<!-- Split Bill Card -->
+<button class="glass-panel rounded-2xl p-4 flex flex-col items-center justify-center gap-stack-sm aspect-square active:scale-95 transition-all duration-200 hover:bg-surface-container-high group relative overflow-hidden">
+<div class="absolute inset-0 bg-secondary-container/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl"></div>
+<div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-secondary-container group-hover:text-background transition-colors neon-glow-secondary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">call_split</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface group-hover:text-secondary-fixed transition-colors">Split</span>
+</button>
+</section>
+<!-- Quick Contacts Horizontal Scroll -->
+<section class="flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<h3 class="font-title-md text-title-md text-on-surface">Quick Send</h3>
+<button class="font-label-sm text-label-sm text-primary-container hover:opacity-80 transition-opacity uppercase tracking-wider">Search</button>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-stack-md pb-4 -mx-container-margin px-container-margin snap-x">
+<!-- Add New Contact -->
+<button class="flex flex-col items-center gap-2 min-w-[72px] active:scale-95 transition-transform snap-start group">
+<div class="w-16 h-16 rounded-full border-2 border-dashed border-surface-variant flex items-center justify-center group-hover:border-primary-container group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-surface-variant group-hover:text-primary-container transition-colors">add</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">New</span>
+</button>
+<!-- Rohan -->
+<button class="flex flex-col items-center gap-2 min-w-[72px] active:scale-95 transition-transform snap-start group">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary-container transition-colors relative">
+<img alt="Rohan" class="w-full h-full object-cover" data-alt="A portrait of a young Indian man named Rohan. He has a warm, energetic smile and short textured hair. He is lit with a subtle electric blue rim light against a deep black void background. The framing is a tight circular profile picture. The visual style is premium, high-contrast dark glassmorphism suitable for a Gen-Z financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_7MQinMDtZ83K0GSpFUB7uSJXmFv5L-iElyay5M-g-03dsyFmRYsRNRGq4c1vmxw8QrspRpe2bZnmtJIc303H-iDgxKPfbx4pVWHKPmJtgVTgCevbpzLOiGPfO7Gd9tIGVCOqP2LUBCHZdKtOnwMm_MHj91uHXUZuUwxOPRHOo75k3s76Uz12w_zC4oqd29_4S4dhlxk-g4PuZ9U9NGLMdg4YCiOABkUjsd5KUBdlFqCWJtlc5nbkJ9zc_geYzywfTVWyM-XcMKA"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Rohan</span>
+</button>
+<!-- Diya -->
+<button class="flex flex-col items-center gap-2 min-w-[72px] active:scale-95 transition-transform snap-start group">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary-container transition-colors relative">
+<img alt="Diya" class="w-full h-full object-cover" data-alt="A portrait of a young Indian woman named Diya. She looks confident and stylish, wearing futuristic streetwear. She is lit with a subtle neon green rim light against a pitch-black background. The framing is a tight circular profile picture. The visual style is premium, high-contrast dark glassmorphism suitable for a Gen-Z financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvg-hfYutjjNeVGZ5P7FloZPa9GLw8z40Ad5gCfSMp0EsjPXpM8xbrWnFvW3n258Aig3oxFV_cY8dcMkxT3WwykdkAZY2L3Z1Q0zRjCw4SzSMWHSn0sLada4xJh3br3gQlfeCKNGlJ9C5SiYZApeU83Hl1UUAHIppOOxT2fMDHCmbN8B1Yx-HhRHm9H4cN0KpvsiAqO0hmqpewlA9_IdFMyShDqFzSqJqtIkMZkZtxJAloG932svmO1CDiNZ3OeApldEFE1d1nORQ"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Diya</span>
+</button>
+<!-- Kabir -->
+<button class="flex flex-col items-center gap-2 min-w-[72px] active:scale-95 transition-transform snap-start group">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary-container transition-colors relative">
+<img alt="Kabir" class="w-full h-full object-cover" data-alt="A portrait of a young Indian man named Kabir. He has a serious but friendly expression, wearing a dark hoodie. He is lit with a subtle vivid purple rim light against a deep black void background. The framing is a tight circular profile picture. The visual style is premium, high-contrast dark glassmorphism suitable for a Gen-Z financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ8uWWcyq4Xfz0wTM9FbDKIow9fAIbcfwH-8fnFr8pLQwT0SQjZnaWwejcnA-LGC4J2r08839rBt5szucq0llIUIevcWnW9HfKYMhRgLNq49bo2MhWyX8J2VwB-7jCd1IAguuHRUSU84y9O2efUKLRkheQEHWunivYLMBTxBMKzDWIy62fCNdyQZHPZu2eY0ucEp3ydYfM43UAZ3eBbOdRb5q2hDPkzhMrRA0ZoDvrzWWRZRBu2JQxZ3574W6dHA6Eg2GCMVBzR9M"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Kabir</span>
+</button>
+<!-- Meera -->
+<button class="flex flex-col items-center gap-2 min-w-[72px] active:scale-95 transition-transform snap-start group">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary-container transition-colors relative">
+<img alt="Meera" class="w-full h-full object-cover" data-alt="A portrait of a young Indian woman named Meera. She has a bright, energetic laugh and long dark hair. She is lit with a mix of neon green and electric blue light against a deep black void background. The framing is a tight circular profile picture. The visual style is premium, high-contrast dark glassmorphism suitable for a Gen-Z financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5cwjbIsWUdeEe6f2UN1Smw-Pc8RH9OmtvECMx8Bqr69G1PZHDUlhzF9kRRucm1f58rh1Dc_y1aDjJdI7B4T2Ke6h2Oy8gU3-3LkTOwIK39Kbs9WGhk88IXBXTtV7W3Wvuzu2F6i8qesV75OzU70XQaOdE6W2fYlz97bSeWELeCQx3ZwL7uq6G3hAQXxcW4oX9weDbSlqYkaDI3VzmCkaEayxwuJvZWlRcyKlN_LRtkOoQEXKPWbGE2vrD2vjClm_pZlqXawGppK8"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface">Meera</span>
+</button>
+</div>
+</section>
+<!-- Active Split Card -->
+<section class="flex flex-col gap-stack-sm relative">
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-title-md text-title-md text-on-surface">Active Split</h3>
+<span class="bg-secondary-container/20 text-secondary-fixed px-3 py-1 rounded-full font-label-sm text-label-sm border border-secondary-container/50">In Progress</span>
+</div>
+<div class="glass-panel rounded-[24px] p-5 flex flex-col gap-stack-md relative overflow-hidden bg-dap-watermark shadow-lg">
+<!-- Subtle internal glow -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+<!-- Split Header -->
+<div class="flex justify-between items-start border-b border-white/5 pb-4">
+<div>
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">After-school snacks</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Yesterday • Paid by You</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase">Total</p>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-primary-container">₹420</p>
+</div>
+</div>
+<!-- Breakdown List -->
+<div class="flex flex-col gap-3 py-2">
+<!-- Rohan Row -->
+<div class="flex items-center justify-between p-2 rounded-xl hover:bg-surface-container-high/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-surface-variant">
+<img alt="Rohan" class="w-full h-full object-cover" data-alt="A portrait of a young Indian man named Rohan. He has a warm, energetic smile and short textured hair. He is lit with a subtle electric blue rim light against a deep black void background. The framing is a tight circular profile picture. The visual style is premium, high-contrast dark glassmorphism suitable for a Gen-Z financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFIbZo5V-QiCdU0CD5ceQLbldChLMAaImDsu0IYb5eotHEUeZDRz4EoY3QVQX69m6f-MJ-YbXvlDWorAHxoZ86RElJh3_1H7kaH-GgQkq6o79DT1TjnP8-DHrB0oUBgJS27TahQ-VN7wnSxisSAYXDKNHWC-0Lf3j7D5P0_5y00hvfMh6ST7J7lLMpdhUzY2GKA0225__XwQe1xlkhNzsQtVmebXRXz_y0OIKJcYvp139jCRUacN3Ony-BkzeMnKnJ5rE2gEiTjrU"/>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Rohan</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-lg text-body-lg text-on-surface-variant">₹140</span>
+<span class="material-symbols-outlined text-surface-variant group-hover:text-primary-container transition-colors text-sm" style="font-variation-settings: 'FILL' 1;">pending</span>
+</div>
+</div>
+<!-- Diya Row -->
+<div class="flex items-center justify-between p-2 rounded-xl hover:bg-surface-container-high/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-surface-variant">
+<img alt="Diya" class="w-full h-full object-cover" data-alt="A portrait of a young Indian woman named Diya. She looks confident and stylish, wearing futuristic streetwear. She is lit with a subtle neon green rim light against a pitch-black background. The framing is a tight circular profile picture. The visual style is premium, high-contrast dark glassmorphism suitable for a Gen-Z financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgtk2TEqglfgtIcImcEQODrrg7oz1B9lhjxmT5FsEfrvjVEHw0zVxmX8Km5qu0kmL6p2QW91tF4yXmTojxKC5LieN88-mH7gElZ8_XK6Uh9t_7ts4YGbdJqMCdU2SUHsEWwkkNy-9eeRp4Qb7IecVLW5Ot8Mm3w24j8QtJE4w0JhAerZLVgC-b8rMEJdyLszQnazkQlRXmN2eia4Z853ixqj37bcsEgk_eYLcBDN_I4pyhgrXgB4lWqBLskWUYJtAyVWUjAex2OWc"/>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Diya</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-lg text-body-lg text-on-surface-variant">₹140</span>
+<span class="material-symbols-outlined text-surface-variant group-hover:text-primary-container transition-colors text-sm" style="font-variation-settings: 'FILL' 1;">pending</span>
+</div>
+</div>
+<!-- Kabir Row -->
+<div class="flex items-center justify-between p-2 rounded-xl hover:bg-surface-container-high/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-surface-variant">
+<img alt="Kabir" class="w-full h-full object-cover" data-alt="A portrait of a young Indian man named Kabir. He has a serious but friendly expression, wearing a dark hoodie. He is lit with a subtle vivid purple rim light against a deep black void background. The framing is a tight circular profile picture. The visual style is premium, high-contrast dark glassmorphism suitable for a Gen-Z financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY_BMpFG9luqASQtc-Jmk4sHiU8HzVQel9nNVp6_iByYmFdltwFYN42J9fpVzUvkxL0BqJfqiQt4aELBLRkZY418CAw30z_RsI8vkWPoYX3m0G2EI8rJjwQ9z13gQHlfxeFAhBIVHBrage-mFJpOAm_qg-LFPJpula3Gwppq0whN9X1sVmcZN9H8QZUiS6mAvrd4itffoAubVDSbp5onLyeapU91yB1ylTWXmMYctQ54jc9N_mFHOBcQ5H7bfJ16tKxp20PWAG35Q"/>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Kabir</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-lg text-body-lg text-on-surface-variant">₹140</span>
+<span class="material-symbols-outlined text-surface-variant group-hover:text-primary-container transition-colors text-sm" style="font-variation-settings: 'FILL' 1;">pending</span>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full mt-2 py-4 rounded-xl bg-primary-container text-background font-body-lg text-body-lg font-bold flex items-center justify-center gap-2 active:scale-95 transition-all hover:bg-primary-fixed hover:shadow-[0_0_24px_rgba(0,240,122,0.4)] relative overflow-hidden group">
+<span class="material-symbols-outlined group-hover:-translate-y-1 transition-transform" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span>Remind Friends</span>
+<!-- Shine effect -->
+<div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-[shimmer_1.5s_infinite]"></div>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 h-[80px] backdrop-blur-xl bg-surface-container/80 dark:bg-surface-container/80 border-t border-white/10 shadow-[0_-8px_24px_rgba(0,240,122,0.15)] md:hidden">
+<div class="flex justify-around items-center w-full px-4 pb-safe h-full">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Vaults</span>
+</a>
+<!-- Active Item: Pay -->
+<a class="flex flex-col items-center justify-center text-primary-container drop-shadow-[0_0_8px_rgba(0,240,122,0.6)] after:content-[''] after:w-1 after:h-1 after:bg-primary-container after:rounded-full after:mt-1 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-sm text-label-sm">Pay</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 0;">workspace_premium</span>
+<span class="font-label-sm text-label-sm">Challenges</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+<style>
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+    </style>
+<script>
+        // Simple scroll behavior for top nav
+        let lastScrollY = window.scrollY;
+        const topNav = document.getElementById('top-nav');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 50) {
+                // Scrolling down
+                topNav.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                topNav.style.transform = 'translateY(0)';
+            }
+            lastScrollY = window.scrollY;
+        });
+    </script>
+</body></html>

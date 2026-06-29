@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DAP - Create Vault</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#00046a",
+                    "surface-bright": "#393939",
+                    "error-container": "#93000a",
+                    "on-error-container": "#ffdad6",
+                    "surface-tint": "#00e473",
+                    "on-primary-fixed-variant": "#005226",
+                    "on-secondary-fixed-variant": "#6101bd",
+                    "on-primary-container": "#006831",
+                    "on-primary-fixed": "#00210b",
+                    "error": "#ffb4ab",
+                    "on-tertiary-container": "#3642df",
+                    "on-secondary-fixed": "#290056",
+                    "inverse-surface": "#e5e2e1",
+                    "secondary-fixed": "#eddcff",
+                    "outline-variant": "#3b4b3d",
+                    "on-secondary": "#440088",
+                    "on-tertiary-fixed-variant": "#1c29cd",
+                    "on-primary": "#003918",
+                    "tertiary-container": "#cacdff",
+                    "secondary": "#d7baff",
+                    "secondary-container": "#6101bd",
+                    "surface-container": "#20201f",
+                    "surface-container-highest": "#353535",
+                    "surface-dim": "#131313",
+                    "primary-fixed": "#62ff95",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-container": "#c9a4ff",
+                    "primary-fixed-dim": "#00e473",
+                    "on-surface-variant": "#bacbb9",
+                    "background": "#131313",
+                    "on-background": "#e5e2e1",
+                    "primary": "#b3ffc0",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-fixed-dim": "#bec2ff",
+                    "surface": "#131313",
+                    "inverse-primary": "#006d34",
+                    "surface-container-high": "#2a2a2a",
+                    "inverse-on-surface": "#313030",
+                    "outline": "#849584",
+                    "secondary-fixed-dim": "#d7baff",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-variant": "#353535",
+                    "tertiary": "#edebff",
+                    "tertiary-fixed": "#e0e0ff",
+                    "primary-container": "#00f07a",
+                    "on-tertiary": "#000aa6",
+                    "on-error": "#690005"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "bottom-nav-height": "80px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "section-gap": "32px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Sora"],
+                    "headline-lg": ["Sora"],
+                    "body-lg": ["Sora"],
+                    "label-sm": ["Sora"],
+                    "body-md": ["Sora"],
+                    "title-md": ["Sora"],
+                    "headline-lg-mobile": ["Sora"]
+            },
+            "fontSize": {
+                    "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                    "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }],
+                    "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                    "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                    "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                    "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Base styles */
+        body {
+            font-family: 'Sora', sans-serif;
+            background-color: #131313; /* Matches background */
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        
+        /* Custom date picker styling to fit dark mode */
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #00f07a;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #00f07a;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen antialiased flex justify-center">
+<!-- Mobile Frame Wrapper (Max-W for desktop viewing) -->
+<div class="w-full max-w-[393px] min-h-screen bg-background relative flex flex-col shadow-2xl overflow-hidden">
+<!-- Ambient Background Glow -->
+<div class="absolute top-[15%] left-1/2 -translate-x-1/2 w-[250px] h-[250px] bg-primary-container/20 blur-[64px] rounded-full pointer-events-none z-0"></div>
+<!-- Top Header (Transactional - No Global Nav) -->
+<header class="flex items-center justify-between px-container-margin py-stack-md sticky top-0 z-50 bg-background/80 backdrop-blur-xl">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-background active:scale-95">
+<span class="material-symbols-outlined font-light">arrow_back</span>
+</button>
+<h1 class="font-title-md text-title-md text-on-background">Create Vault</h1>
+<div class="w-10 h-10"></div> <!-- Balance spacer -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto px-container-margin pb-[120px] pt-stack-sm relative z-10 flex flex-col gap-section-gap">
+<!-- Live Preview Card (Glassmorphism Bento) -->
+<section class="relative rounded-2xl bg-surface-container/60 backdrop-blur-xl border border-white/5 p-5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] overflow-hidden group">
+<!-- Inner Glow / Highlight -->
+<div class="absolute -inset-1 bg-gradient-to-br from-primary-container/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl pointer-events-none"></div>
+<!-- Mascot / Graphic -->
+<div class="absolute top-4 right-4 w-16 h-16 opacity-80 pointer-events-none mix-blend-screen">
+<img class="w-full h-full object-contain drop-shadow-[0_0_12px_rgba(0,240,122,0.4)]" data-alt="A small, stylized 3D rendered graphic of a futuristic metallic vault door slightly ajar, emitting a warm neon green glow from within, floating against a pure dark background. The lighting is cinematic and high-contrast, emphasizing the premium, Gen-Z digital finance aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn-4LWmZMT1dskt5HIoYpM-sdxSwuyzC6djBYgiheoly7z8Oh2MgVKDZplONHYQJSHmqqSff55e-Hv7LBMo_UCN_NJOBIVb-Mtq2LpuThT3ApbVJ_JTcTUoDh7n0yKQEtzAlHHV2RnMoBy55VYzd_02GFoI_uz2ONHuDArSAbg7-I1IU2lkKSGruWX627RFpBCianVCyXrNAOgDovYUo0HHJSwR9V-HFKsEcdepo3rYd-TqrReZQ1ENopXfB32bt-0ViehUKZJACg"/>
+</div>
+<div class="relative z-10">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Live Preview</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background tracking-tight mb-2 leading-tight">
+                        You are saving<br/>
+<span class="text-primary-container" id="preview-amount">Rs 8,000</span>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        for <span class="text-on-background font-semibold" id="preview-goal">New Phone</span>
+</p>
+<div class="inline-flex items-center gap-2 bg-surface-container-highest/80 rounded-full px-4 py-2 border border-white/5 shadow-inner">
+<span class="material-symbols-outlined text-primary-container text-[18px]">bolt</span>
+<p class="font-label-sm text-label-sm text-on-surface">Suggested daily save: <span class="text-primary-container font-bold" id="preview-daily">Rs 67</span></p>
+</div>
+</div>
+</section>
+<!-- Input Form -->
+<form class="flex flex-col gap-stack-md">
+<!-- Goal Name -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-1" for="goalName">Goal Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant/50">flag</span>
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded-xl py-4 pl-12 pr-4 font-body-lg text-body-lg text-on-background placeholder:text-on-surface-variant/40 focus:outline-none focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container transition-all shadow-inner" id="goalName" placeholder="What are you saving for?" type="text" value="New Phone"/>
+</div>
+</div>
+<!-- Target Amount -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-1" for="targetAmount">Target Amount</label>
+<div class="relative flex items-center">
+<span class="absolute left-4 font-headline-lg-mobile text-headline-lg-mobile text-primary-container select-none">₹</span>
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded-xl py-4 pl-12 pr-4 font-headline-lg-mobile text-headline-lg-mobile text-on-background placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all shadow-inner" id="targetAmount" placeholder="0" type="number" value="8000"/>
+</div>
+</div>
+<!-- Save By Date -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-1" for="saveByDate">Save By Date</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant/50 pointer-events-none">calendar_month</span>
+<input class="w-full bg-surface-container-lowest border border-surface-variant rounded-xl py-4 pl-12 pr-4 font-body-lg text-body-lg text-on-background placeholder:text-on-surface-variant/40 focus:outline-none focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container transition-all shadow-inner block" id="saveByDate" type="date"/>
+</div>
+</div>
+<!-- Lock Type (Segmented Control) -->
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex justify-between items-center pl-1 pr-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Vault Lock Type</label>
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[16px] cursor-help">info</span>
+</div>
+<div class="flex bg-surface-container-lowest p-1 rounded-xl border border-surface-variant/50">
+<!-- Soft Lock -->
+<label class="flex-1 relative cursor-pointer">
+<input checked="" class="peer sr-only" name="lockType" type="radio" value="soft"/>
+<div class="text-center py-3 rounded-lg font-body-md text-body-md text-on-surface-variant transition-all peer-checked:bg-surface-container-high peer-checked:text-on-background peer-checked:shadow-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock_open</span>
+                                Soft Lock
+                            </div>
+</label>
+<!-- Hard Lock -->
+<label class="flex-1 relative cursor-pointer">
+<input class="peer sr-only" name="lockType" type="radio" value="hard"/>
+<div class="text-center py-3 rounded-lg font-body-md text-body-md text-on-surface-variant transition-all peer-checked:bg-error-container/20 peer-checked:text-error peer-checked:border peer-checked:border-error/30 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                                Hard Lock
+                            </div>
+</label>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant/70 pl-1 mt-1">Soft lock allows flexible withdrawals. Hard lock freezes funds until the date.</p>
+</div>
+<!-- Parent Visibility Toggle -->
+<div class="flex items-center justify-between bg-surface-container-low rounded-xl p-4 border border-surface-variant/30 mt-2">
+<div class="flex flex-col gap-1 pr-4">
+<span class="font-body-md text-body-md text-on-background">Parent Visibility</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Allow linked parents to view this goal</span>
+</div>
+<!-- Custom Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</form>
+</main>
+<!-- Pinned Bottom Action (CTA) -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] p-container-margin bg-gradient-to-t from-background via-background/90 to-transparent z-50 pt-10 pb-8">
+<button class="w-full relative group overflow-hidden rounded-xl bg-primary-container text-on-primary-fixed font-title-md text-title-md py-4 shadow-[0_0_24px_rgba(0,240,122,0.25)] hover:shadow-[0_0_32px_rgba(0,240,122,0.4)] transition-all active:scale-[0.98]">
+<!-- Inner highlight -->
+<div class="absolute inset-0 bg-white/20 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+<span class="relative flex items-center justify-center gap-2">
+                    Create Vault
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</span>
+</button>
+</div>
+</div>
+<!-- Inline Script for dynamic input binding (Micro-interactions) -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const goalInput = document.getElementById('goalName');
+            const amountInput = document.getElementById('targetAmount');
+            const previewGoal = document.getElementById('preview-goal');
+            const previewAmount = document.getElementById('preview-amount');
+            const previewDaily = document.getElementById('preview-daily');
+
+            // Format as Indian Rupee (simple formatting)
+            const formatRs = (num) => {
+                if(!num) return 'Rs 0';
+                return 'Rs ' + Number(num).toLocaleString('en-IN');
+            };
+
+            goalInput.addEventListener('input', (e) => {
+                previewGoal.textContent = e.target.value || 'Goal';
+            });
+
+            amountInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                previewAmount.textContent = formatRs(val);
+                
+                // Mock calculation for daily save (Assuming ~4 months randomly for visual feedback)
+                const daily = val ? Math.ceil(val / 120) : 0;
+                previewDaily.textContent = formatRs(daily);
+            });
+            
+            // Set default date to 3 months from now for the demo
+            const dateInput = document.getElementById('saveByDate');
+            const d = new Date();
+            d.setMonth(d.getMonth() + 3);
+            dateInput.value = d.toISOString().split('T')[0];
+        });
+    </script>
+</body></html>

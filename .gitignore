@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+
+landing/node_modules/
+landing/dist/
+landing/.vite/
+
+.DS_Store
+*.log
